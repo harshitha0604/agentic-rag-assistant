@@ -5,6 +5,9 @@ Chat with your own PDFs and notes. A **LangGraph** agent retrieves relevant chun
 query and searches again when they don't, and answers with **source citations** using a local
 LLM served by **Ollama**. Embeddings come from **Hugging Face** `all-MiniLM-L6-v2`. Everything
 runs locally — no API keys — and the whole stack is packaged with **Docker Compose**.
+![Answer with citations](answer.png)
+![Agent steps](agent-steps.png)
+
 
 ```
 question ─► retrieve ─► grade chunks ─┬─ relevant ─────────────► generate answer + citations
