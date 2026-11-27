@@ -1,0 +1,22 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  app:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2
+    volumes:
+      - ./data:/app/data          # drop your own PDFs into ./data/sample_docs
+    ports:
+      - "8501:8501"
+
+volumes:
+  ollama_models:
